@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartRoad AI — Pothole Detection Prototype</title>
+<style>
+:root{--bg:#071426;--panel:#10233d;--panel2:#0c1c32;--line:#23415f;--text:#eaf3ff;--muted:#9db2ca;--blue:#38a4ff;--cyan:#58d6e8;--green:#65d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12345a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--cyan)}.pill{border:1px solid #2c587d;border-radius:30px;padding:7px 12px;color:#b9dfff;font-size:12px}
+.hero{padding:45px 0 28px}.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 12px;max-width:700px}.sub{color:var(--muted);max-width:650px;font-size:16px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 15px 40px #0003}
+h2{font-size:18px;margin:0 0 14px}.drop{border:1.5px dashed #47749c;border-radius:14px;padding:24px;text-align:center;background:#0a1a2d}
+input,button{font:inherit}input[type=file]{max-width:100%;color:var(--muted)}.preview{width:100%;max-height:260px;object-fit:contain;margin-top:15px;border-radius:10px;display:none;background:#06101e}
+label{display:block;color:#c7d8eb;margin:14px 0 6px;font-size:13px}input[type=text],textarea{width:100%;padding:11px 12px;border:1px solid #31506f;border-radius:10px;background:#08182b;color:var(--text);outline:none}
+button{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(90deg,#1687ed,#22b8d2);color:#041426;font-weight:800;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.45;cursor:not-allowed}.note{color:var(--muted);font-size:12px;margin-top:12px}
+.result{margin-top:16px;padding:15px;border-radius:12px;background:#0a1b2f;border:1px solid #31506f;display:none}.tag{display:inline-block;padding:4px 9px;border-radius:30px;background:#5b4720;color:#ffda85;font-size:12px;font-weight:700}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid #24405b;padding:9px 0;color:var(--muted)}.stat strong{color:var(--text)}
+.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start}.num{width:28px;height:28px;border-radius:9px;background:#153b5d;color:#7ddcff;display:grid;place-items:center;font-weight:800;flex:none}
+footer{color:#829ab4;font-size:12px;margin-top:22px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:32px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">SmartRoad <span>AI</span></div><div class="pill">PROJECT PROTOTYPE · DEMO MODE</div></header>
+<section class="hero"><div class="eyebrow">Safer roads through smarter reporting</div><h1>Spot road damage. Help communities report it.</h1><p class="sub">A web prototype for uploading a road photo, recording a location and preparing a pothole report for review.</p></section>
+<section class="grid">
+<div class="card"><h2>1. Upload a road image</h2><div class="drop"><p>Choose a road or pothole photo to preview</p><input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Selected road photo preview"></div>
+<label for="location">Location / landmark</label><input id="location" type="text" placeholder="Example: Near school, main road">
+<label for="details">Additional details (optional)</label><textarea id="details" rows="3" placeholder="Describe the road issue..."></textarea>
+<button id="analyze" disabled>Prepare demo report</button>
+<div class="result" id="result"><span class="tag">SIMULATED DEMO RESULT</span><h2 style="margin:10px 0 4px">Image received</h2><p style="color:#9db2ca;margin:0">This prototype previews the reporting workflow only. It does not run a trained AI model or confirm that a pothole is present.</p><div class="stat"><span>Image status</span><strong>Uploaded</strong></div><div class="stat"><span>Location</span><strong id="outloc">Not provided</strong></div><div class="stat"><span>Review status</span><strong>Needs human review</strong></div></div>
+<p class="note">Privacy: this demo keeps the selected image in your browser tab; it does not upload it to a server.</p>
+</div>
+<aside class="card"><h2>How SmartRoad AI works</h2><div class="steps">
+<div class="step"><div class="num">1</div><div><strong>Capture</strong><div class="note">A user selects a road photo.</div></div></div>
+<div class="step"><div class="num">2</div><div><strong>Analyze</strong><div class="note">A future AI model can classify road damage and estimate severity.</div></div></div>
+<div class="step"><div class="num">3</div><div><strong>Locate</strong><div class="note">The user adds a landmark or location for the report.</div></div></div>
+<div class="step"><div class="num">4</div><div><strong>Report</strong><div class="note">A reviewed report can be shared with the responsible road authority.</div></div></div></div>
+<hr style="border:0;border-top:1px solid #24405b;margin:20px 0">
+<h2>Prototype status</h2><div class="stat"><span>Web interface</span><strong style="color:var(--green)">Ready</strong></div><div class="stat"><span>Photo preview</span><strong style="color:var(--green)">Ready</strong></div><div class="stat"><span>Live AI detection</span><strong>Not connected</strong></div><div class="stat"><span>Online report storage</span><strong>Not connected</strong></div>
+<p class="note">For a real AI submission, connect and test a trained pothole-detection model before describing detections as AI-generated.</p>
+</aside></section>
+<footer>SmartRoad AI · Student innovation prototype · Demo only, not an official road inspection service</footer>
+</main>
+<script>
+const file=document.getElementById('photo'), preview=document.getElementById('preview'), btn=document.getElementById('analyze');
+file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display='block';btn.disabled=false;document.getElementById('result').style.display='none'});
+btn.addEventListener('click',()=>{document.getElementById('outloc').textContent=document.getElementById('location').value.trim()||'Not provided';document.getElementById('result').style.display='block'});
+</script></body></html>
